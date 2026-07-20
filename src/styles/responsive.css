@@ -19,9 +19,13 @@
     padding-bottom: 0 !important;
   }
 
-  /* Set offcanvas background and text colors */
+  /* Set offcanvas background, position, height, and bounds */
   .offcanvas {
     background-color: #fff !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
   }
 
   /* Offcanvas nav link styles */
@@ -53,10 +57,93 @@
     top: 0 !important;
   }
 
-  /* Avoid sticky positioning conflict */
+  /* Ensure header remains fixed/floating on mobile */
   .sticky-wrapper {
-    position: relative !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0;
+    width: 100%;
+    z-index: 1030;
   }
 
+  /* Reduce large font helper classes on mobile */
+  .fs-56 {
+    font-size: 2rem !important;
+  }
+  .fs-26 {
+    font-size: 1.15rem !important;
+  }
+  .fs-24 {
+    font-size: 1.1rem !important;
+  }
+  .fs-18 {
+    font-size: 1rem !important;
+  }
+  .fs-16 {
+    font-size: 0.85rem !important;
+  }
+  .fs-14 {
+    font-size: 0.75rem !important;
+  }
+  .fs-13 {
+    font-size: 0.7rem !important;
+  }
+  .fs-12 {
+    font-size: 0.65rem !important;
+  }
+  .fs-11 {
+    font-size: 0.6rem !important;
+  }
+  .display-4 {
+    font-size: 1.6rem !important;
+  }
+  .display-5 {
+    font-size: 1.8rem !important;
+  }
+
+  /* Reset global section heading sizes for mobile view */
+  section h1,
+  section h2,
+  h1,
+  h2,
+  .wrapper h2,
+  .wrapper h2 span {
+    font-size: 1.5rem !important;
+  }
+  h1 span,
+  h2 span {
+    font-size: 1.5rem !important;
+  }
+
+  /* Reduce vertical spacing of all sections on mobile to prevent excessive scrolling */
+  .wrapper.py-14,
+  .wrapper.py-md-16,
+  .py-14,
+  .py-md-16 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+  .wrapper.py-16,
+  .py-16 {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+  .wrapper.py-10,
+  .py-10 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Card padding optimizations for mobile screens */
+  .card.p-5,
+  .card-body.p-5 {
+    padding: 1.25rem !important;
+  }
+  
+  /* Hero height adjustment for mobile view */
+  .hero {
+    height: 70vh !important;
+    min-height: 480px !important;
+  }
 }
 

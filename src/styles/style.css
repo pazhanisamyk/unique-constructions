@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 /*==============================
 =        COLOR UTILITIES       =
 ==============================*/
@@ -163,5 +167,81 @@ h2 span {
   border-radius: 10px;
   background-color: #eba10e !important;
   border: 1px solid #eba10e;
+}
+
+/* Responsive Resets & Brand Title Sizing */
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+@media (min-width: 576px) {
+  .brand-title {
+    font-size: 1.3rem;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* Ensure Back to Top has highest priority on mobile overlay */
+.progress-wrap {
+  z-index: 99999 !important;
+  bottom: 84px !important; /* Move up to prevent overlap with WhatsApp button */
+}
+
+/* Make header floating/fixed globally with white backdrop-filter glass styling */
+.sticky-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  width: 100%;
+  z-index: 1050 !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Push main content down to prevent overlap with the floating header */
+.content-wrapper {
+  padding-top: 75px !important;
+}
+
+@media (min-width: 992px) {
+  .content-wrapper {
+    padding-top: 95px !important;
+  }
+}
+
+/* Hero buttons responsive side-by-side styles */
+.hero-btn {
+  font-size: 0.8rem !important;
+  padding: 10px 16px !important;
+}
+
+@media (min-width: 576px) {
+  .hero-btn {
+    font-size: 0.95rem !important;
+    padding: 14px 28px !important;
+  }
+}
+
+/* Quote form submit button responsive styles */
+.form-submit-btn {
+  font-size: 0.85rem !important;
+  letter-spacing: 0.5px !important;
+  padding: 12px 16px !important;
+  white-space: normal !important;
+}
+
+@media (min-width: 576px) {
+  .form-submit-btn {
+    font-size: 1.1rem !important;
+    letter-spacing: 1px !important;
+    padding: 16px 24px !important;
+  }
 }
 

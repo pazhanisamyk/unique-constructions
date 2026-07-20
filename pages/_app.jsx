@@ -46,34 +46,34 @@ function MyApp({ Component, pageProps }) {
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
           {/* TODO: Replace 'Location' and 'Construction' with your actual business info */}
-          <title>Buildify – Free Next.js Website Template for Contractors, Builders & Construction Companies</title>
+          <title>Unique Constructions – Modern House Planning & Elevation Design</title>
           <meta
             name="description"
-            content="Free Next.js website template for builders, contractors & construction firms – built with Bootstrap"
+            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
           />
 
           {/* Open Graph tags for social sharing */}
           <meta property="og:type" content="website" />
-          <meta property="og:title" content="Buildify – Free Next.js Website Template for Contractors, Builders & Construction Companies" />
+          <meta property="og:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
           <meta
             property="og:description"
-            content="Free Next.js website template for builders, contractors & construction firms – built with Bootstrap"
+            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
           />
           {/* TODO: Replace with your actual website URL */}
-          <meta property="og:url" content="https://themixly.com/preview/192/construction-company-react-nextjs-template" />
+          <meta property="og:url" content="https://uniqueconstructions.in" />
           {/* TODO: Replace with your actual image URL */}
-          <meta property="og:image" content="https://themixly.com/wp-content/uploads/2025/06/Buildify-Product-Detail-1-scaled.png" />
-          <meta property="og:image:secure_url" content="https://themixly.com/wp-content/uploads/2025/06/Buildify-Product-Detail-1-scaled.png" />
+          <meta property="og:image" content="/img/welcome-to-constructions.png" />
+          <meta property="og:image:secure_url" content="/img/welcome-to-constructions.png" />
 
           {/* Twitter Card tags */}
           <meta name="twitter:card" content="summary" />
-          <meta name="twitter:title" content="Buildify – Free Next.js Website Template for Contractors, Builders & Construction Companies" />
+          <meta name="twitter:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
           <meta
             name="twitter:description"
-            content="Free Next.js website template for builders, contractors & construction firms – built with Bootstrap"
+            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
           />
           {/* TODO: Replace with your actual image URL */}
-          <meta name="twitter:image" content="https://themixly.com/wp-content/uploads/2025/06/Buildify-Product-Detail-1-scaled.png" />
+          <meta name="twitter:image" content="/img/welcome-to-constructions.png" />
         </Head>
         <Layout>
           <ThemeProvider>

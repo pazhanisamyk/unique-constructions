@@ -33,22 +33,62 @@ const Navbar = ({
   const fixedClassName =
     'navbar navbar-expand-lg center-nav transparent navbar-light navbar-clone fixed';
 
+  const handleNavLinkClick = (e, targetId) => {
+    if (typeof window === 'undefined') return;
+    e.preventDefault();
+
+    const closeButton = document.querySelector('#offcanvas-nav .btn-close');
+    const isMobile = closeButton && window.getComputedStyle(closeButton).display !== 'none';
+
+    const performScroll = () => {
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+        document.body.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    if (isMobile) {
+      closeButton.click();
+      setTimeout(performScroll, 350); // Wait for offcanvas sidebar close transition to finish
+    } else {
+      performScroll();
+    }
+  };
+
+  // Logo Component for Brand
+  const Logo = () => (
+    <div className="d-flex align-items-center" style={{ gap: '8px', textDecoration: 'none' }}>
+      <div style={{ position: 'relative', width: '32px', height: '32px', minWidth: '32px' }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#eba10e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}>
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      </div>
+      <div className="d-flex flex-column text-start">
+        <span className="fw-bolder oswald text-uppercase brand-title" style={{ color: '#1e293b', lineHeight: 1.1 }}>
+          Unique <span style={{ color: '#eba10e' }}>Constructions</span>
+        </span>
+        <span className="roboto text-muted text-uppercase fw-semibold d-none d-sm-block" style={{ fontSize: '0.55rem', letterSpacing: '0.2px' }}>
+          Modern House Planning & Elevation Design
+        </span>
+      </div>
+    </div>
+  );
+
   // Navbar main content: logo, offcanvas menu, hamburger button
   const headerContent = (
     <Fragment>
       {/* Navbar brand/logo */}
-      <div className="navbar-brand w-100">
+      <div className="navbar-brand w-auto">
         <NextLink
           href="/"
-          title={
-            <Image
-              unoptimized={true}
-              alt="Logo | Buildify"
-              src="/img/logo.webp"
-              width={190}
-              height={70}
-            />
-          }
+          title={<Logo />}
         />
       </div>
 
@@ -62,16 +102,7 @@ const Navbar = ({
         <div className="offcanvas-header d-lg-none offcavas-bg">
           <NextLink
             href="/"
-            title={
-              <Image
-                alt="Logo | Buildify"
-                src="/img/logo.webp"
-                width={160}
-                height={60}
-                unoptimized={true}
-                data-bs-dismiss="offcanvas"
-              />
-            }
+            title={<Logo />}
           />
           <button
             type="button"
@@ -85,18 +116,20 @@ const Navbar = ({
         <div className="offcanvas-body ms-lg-auto d-flex flex-column h-100 offcavas-bg">
           {/* Navigation links */}
           <ul className="navbar-nav align-items-lg-center">
-            {/* Each nav item closes offcanvas on click */}
-            <li className="nav-item" data-bs-dismiss="offcanvas">
-              <NextLink href="/" title="Home" className="nav-link" />
+            <li className="nav-item">
+              <a href="#" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'home')}>Home</a>
             </li>
-            <li className="nav-item" data-bs-dismiss="offcanvas">
-              <NextLink href="#" title="About Us" className="nav-link" />
+            <li className="nav-item">
+              <a href="#services" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'services')}>Services</a>
             </li>
-            <li className="nav-item" data-bs-dismiss="offcanvas">
-              <NextLink href="#" title="Projects" className="nav-link" />
+            <li className="nav-item">
+              <a href="#packages" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'packages')}>Packages</a>
             </li>
-            <li className="nav-item" data-bs-dismiss="offcanvas">
-              <NextLink href="#" title="Contact Us" className="nav-link" />
+            <li className="nav-item">
+              <a href="#pricing" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'pricing')}>Pricing</a>
+            </li>
+            <li className="nav-item">
+              <a href="#contact" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'contact')}>Contact Us</a>
             </li>
           </ul>
 
@@ -106,14 +139,14 @@ const Navbar = ({
               <div className="d-flex align-items-center mb-5">
                 <i className="uil uil-envelope fs-32 text-main bg-white rounded-circle me-2" />
                 <p className="fs-16 text-center m-0">
-                  <a href="mailto:buildify@gmail.com">buildify@gmail.com</a>
+                  <a href="mailto:pazhanioffice@gmail.com">pazhanioffice@gmail.com</a>
                 </p>
               </div>
               <div className="d-flex mb-5">
                 <i className="uil uil-phone-volume fs-32 text-main bg-white rounded-circle me-2" />
                 <p className="fs-18 text-center m-0 d-flex flex-column">
-                  <a href="tel:+919876543210">+91 98765 43210</a>
-                  <a href="tel:+911234567890">+91 12345 67890</a>
+                  <a href="tel:+919361740635">+91 93617 40635</a>
+                  <a href="tel:+917094361413">+91 70943 61413</a>
                 </p>
               </div>
               <SocialLinks />
