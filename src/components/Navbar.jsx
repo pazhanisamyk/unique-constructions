@@ -123,10 +123,16 @@ const Navbar = ({
               <a href="#services" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'services')}>Services</a>
             </li>
             <li className="nav-item">
+              <a href="#portfolio" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'portfolio')}>Portfolio</a>
+            </li>
+            <li className="nav-item">
               <a href="#packages" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'packages')}>Packages</a>
             </li>
             <li className="nav-item">
-              <a href="#pricing" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'pricing')}>Pricing</a>
+              <a href="#testimonials" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'testimonials')}>Reviews</a>
+            </li>
+            <li className="nav-item">
+              <a href="#faq" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'faq')}>FAQ</a>
             </li>
             <li className="nav-item">
               <a href="#contact" className="nav-link" onClick={(e) => handleNavLinkClick(e, 'contact')}>Contact Us</a>

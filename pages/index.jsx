@@ -6,6 +6,9 @@ import Image from 'next/image';
 import PageProgress from 'components/PageProgress';
 import Hero from 'components/Hero';
 import WhyChoose from 'components/WhyChoose';
+import Portfolio from 'components/Portfolio';
+import Testimonials from 'components/Testimonials';
+import FAQ from 'components/FAQ';
 
 // Data
 import { servicesList, pricingPackages, tamilHighlights } from 'data.js';
@@ -199,7 +202,12 @@ Message: ${formData.message.trim()}`;
               ))}
             </div>
           </div>
-        </section>        {/* Before / After Concept Section (Flyer 2) */}
+        </section>
+
+        {/* Portfolio / Gallery Section */}
+        <Portfolio />
+
+        {/* Before / After Concept Section (Flyer 2) */}
         <section className="wrapper py-16 position-relative overflow-hidden" style={{ backgroundColor: '#faf9f6' }}>
           <div className="container">
             <div className="row gx-lg-12 align-items-center">
@@ -322,6 +330,9 @@ Message: ${formData.message.trim()}`;
           </div>
         </section>
 
+        {/* Client Testimonials Section */}
+        <Testimonials />
+
         {/* Why Choose Us Section */}
         <section id="pricing" className="wrapper whychoose-bg py-14 py-md-16">
           <div className="container">
@@ -406,6 +417,9 @@ Message: ${formData.message.trim()}`;
             </div>
           </div>
         </section>
+
+        {/* Frequently Asked Questions Section */}
+        <FAQ />
 
         {/* Get Instant Plan Quote (WhatsApp Integrated Contact Form) */}
         <section id="quote" className="wrapper py-16 position-relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)' }}>
