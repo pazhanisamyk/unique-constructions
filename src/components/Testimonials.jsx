@@ -40,20 +40,15 @@ const Testimonials = () => {
         <div className="row justify-content-center">
           <div className="col-lg-8 position-relative">
             {/* Carousel Outer Wrapper */}
-            <div className="overflow-hidden position-relative p-4" style={{ minHeight: '260px' }}>
+            <div className="position-relative p-2 p-sm-4" style={{ minHeight: '220px' }}>
               {testimonialsList.map(({ id, name, location, text, rating }, index) => {
                 const isActive = index === activeIndex;
+                if (!isActive) return null;
                 return (
                   <div
                     key={id}
-                    className="w-100 transition-all text-center position-absolute top-0 start-0 p-4"
-                    style={{
-                      opacity: isActive ? 1 : 0,
-                      transform: isActive ? 'translateX(0)' : 'translateX(100px)',
-                      pointerEvents: isActive ? 'auto' : 'none',
-                      transition: 'all 0.5s ease-in-out',
-                      visibility: isActive ? 'visible' : 'hidden'
-                    }}
+                    className="w-100 text-center animate__animated animate__fadeIn"
+                    style={{ transition: 'all 0.3s ease-in-out' }}
                   >
                     {/* Star Rating */}
                     <div className="text-warning mb-3" style={{ fontSize: '22px' }}>
@@ -63,14 +58,14 @@ const Testimonials = () => {
                     </div>
 
                     {/* Review text */}
-                    <p className="roboto text-dark fs-18 mb-4 italic fw-medium px-md-8" style={{ lineHeight: '1.7' }}>
+                    <p className="roboto text-dark fs-16 fs-md-18 mb-4 italic fw-medium px-2 px-md-8" style={{ lineHeight: '1.7' }}>
                       "{text}"
                     </p>
 
                     {/* Reviewer Details */}
-                    <div>
-                      <h5 className="oswald text-uppercase fw-bold m-0" style={{ color: '#1e293b' }}>{name}</h5>
-                      <span className="roboto text-muted fs-12 fw-semibold">{location}, Tamil Nadu</span>
+                    <div className="mt-3">
+                      <h5 className="oswald text-uppercase fw-bold m-0 fs-16 fs-md-18" style={{ color: '#1e293b' }}>{name}</h5>
+                      <span className="roboto text-muted fs-13 fw-semibold">{location}, Tamil Nadu</span>
                     </div>
                   </div>
                 );
@@ -85,7 +80,9 @@ const Testimonials = () => {
                 style={{ width: '42px', height: '42px', transition: 'all 0.3s ease' }}
                 aria-label="Previous Review"
               >
-                <i className="uil uil-angle-left fs-24" />
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                  <path fillRule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                </svg>
               </button>
 
               {/* Dots Indicators */}
@@ -113,7 +110,9 @@ const Testimonials = () => {
                 style={{ width: '42px', height: '42px', transition: 'all 0.3s ease' }}
                 aria-label="Next Review"
               >
-                <i className="uil uil-angle-right fs-24" />
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                  <path fillRule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                </svg>
               </button>
             </div>
           </div>
