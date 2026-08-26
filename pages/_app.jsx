@@ -33,54 +33,67 @@ function MyApp({ Component, pageProps }) {
     })();
   }, [pathname]);
 
-  // Disable loading state once component mounts
+  // Disable loading state once component mounts with a delay for visual transition
   useEffect(() => {
-    setLoading(false);
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 3500);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <Fragment>
-        <Head>
-          {/* Basic meta tags */}
-          <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <Head>
+        {/* Basic meta tags */}
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-          {/* TODO: Replace 'Location' and 'Construction' with your actual business info */}
-          <title>Unique Constructions – Modern House Planning & Elevation Design</title>
-          <meta
-            name="description"
-            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
-          />
+        {/* TODO: Replace 'Location' and 'Construction' with your actual business info */}
+        <title>Unique Constructions – Modern House Planning & Elevation Design</title>
+        <meta
+          name="description"
+          content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
+        />
 
-          {/* Open Graph tags for social sharing */}
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
-          <meta
-            property="og:description"
-            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
-          />
-          {/* TODO: Replace with your actual website URL */}
-          <meta property="og:url" content="https://uniqueconstructions.in" />
-          {/* TODO: Replace with your actual image URL */}
-          <meta property="og:image" content="/img/welcome-to-constructions.png" />
-          <meta property="og:image:secure_url" content="/img/welcome-to-constructions.png" />
+        {/* Open Graph tags for social sharing */}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
+        <meta
+          property="og:description"
+          content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
+        />
+        {/* TODO: Replace with your actual website URL */}
+        <meta property="og:url" content="https://uniqueconstructions.in" />
+        {/* TODO: Replace with your actual image URL */}
+        <meta property="og:image" content="/img/welcome-to-constructions.png" />
+        <meta property="og:image:secure_url" content="/img/welcome-to-constructions.png" />
 
-          {/* Twitter Card tags */}
-          <meta name="twitter:card" content="summary" />
-          <meta name="twitter:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
-          <meta
-            name="twitter:description"
-            content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
-          />
-          {/* TODO: Replace with your actual image URL */}
-          <meta name="twitter:image" content="/img/welcome-to-constructions.png" />
-        </Head>
+        {/* Twitter Card tags */}
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Unique Constructions – Modern House Planning & Elevation Design" />
+        <meta
+          name="twitter:description"
+          content="Unique Constructions offers premium 2D House Plans, 3D Elevation Designs, Approval Drawings, Structural Design & MEP Planning."
+        />
+        {/* TODO: Replace with your actual image URL */}
+        <meta name="twitter:image" content="/img/welcome-to-constructions.png" />
+      </Head>
+      <ThemeProvider>
         <Layout>
-          <ThemeProvider>
-            {/* Show loader while app is loading */}
-            {loading ? <div className="page-loader" /> : <Component {...pageProps} />}
-          </ThemeProvider>
+          {loading ? (
+            <div className="page-loader">
+              {/* #2d9add */}
+              <img
+                src="/img/loading.gif"
+                alt="Loading..."
+                style={{ width: '250px', height: '250px', objectFit: 'contain' }}
+              />
+            </div>
+          ) : (
+            <Component {...pageProps} />
+          )}
         </Layout>
+      </ThemeProvider>
     </Fragment>
   );
 }

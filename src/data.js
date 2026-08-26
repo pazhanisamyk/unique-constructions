@@ -2,6 +2,7 @@
 export const usefulLinks = [
   { id: 1, title: 'Home', href: '/' },
   { id: 2, title: 'Services', href: '#services' },
+  { id: 8, title: '3D Studio', href: '#3d-visualizer' },
   { id: 3, title: 'Portfolio', href: '#portfolio' },
   { id: 4, title: 'Packages', href: '#packages' },
   { id: 5, title: 'Testimonials', href: '#testimonials' },

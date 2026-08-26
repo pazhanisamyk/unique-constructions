@@ -1,28 +1,38 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 
-const ThemeProvider = ({
-  children
-}) => {
-  const {
-    pathname
-  } = useRouter();
+const ThemeContext = createContext({
+  theme: 'dark',
+  toggleTheme: () => { },
+});
 
-  const removePageLoader = () => {
-    const pageLoader = document.querySelector('.page-loader');
+export const useTheme = () => useContext(ThemeContext);
 
-    if (pageLoader) {
-      pageLoader.remove();
-    }
+const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState('dark');
+  const { pathname } = useRouter();
+
+  // Load theme from localStorage on mount
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+    document.documentElement.setAttribute('data-bs-theme', savedTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.documentElement.setAttribute('data-bs-theme', newTheme);
   };
 
-  useEffect(() => {
-    if (typeof window === undefined) return; // Change the color and font based on route
-    let timer;
-    timer = setTimeout(() => removePageLoader(), 1000);
-    return () => clearTimeout(timer);
-  }, [pathname]);
-  return <>{children}</>;
+
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
 export default ThemeProvider;

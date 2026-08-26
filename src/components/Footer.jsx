@@ -86,7 +86,7 @@ const Footer = () => {
               {/* Email */}
               <div className="d-flex mb-3 align-items-center">
                 <i className="uil uil-envelope fs-26 text-main" />
-                <a href="mailto:pazhanioffice@gmail.com" className="link-body ms-2 roboto">
+                <a href="mailto:pazhanioffice@gmail.com" className="ms-2 roboto text-decoration-none text-main">
                   pazhanioffice@gmail.com
                 </a>
               </div>
@@ -123,9 +123,36 @@ const Footer = () => {
           <hr className="mt-4 mt-md-4 mb-7" />
 
           {/* Footer copyright */}
-          <div className="d-md-flex align-items-center justify-content-center">
-            <p className="mb-2 mb-lg-0 text-center roboto">
-              © {currentYear} Unique Constructions. All rights reserved
+          <div className="d-flex flex-column align-items-center justify-content-center">
+            <p className="mb-1 text-center roboto">
+              © {currentYear} Unique Constructions. All rights reserved.
+            </p>
+            <p className="mb-0 text-center roboto text-muted d-flex flex-wrap justify-content-center align-items-center gap-2" style={{ fontSize: '0.8rem' }}>
+              <span>Designed and Developed by <a href="https://devpazhani.netlify.app" target="_blank" rel="noopener noreferrer" style={{ color: '#eba10e', textDecoration: 'none', fontWeight: 'bold' }}>Pazhanisamy K</a></span>
+              <span className="text-muted opacity-50 d-none d-sm-inline">|</span>
+              <a href="tel:+916374657369" style={{ color: '#eba10e', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="#25D366"
+                >
+                  <path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.59.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.26.2 2.47.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19z" />
+                </svg> +91 63746 57369
+              </a>
+              <span className="text-muted opacity-50 d-none d-sm-inline">|</span>
+              <a href="https://wa.me/916374657369" target="_blank" rel="noopener noreferrer" style={{ color: '#eba10e', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="#25D366"
+                >
+                  <path d="M20.52 3.48A11.79 11.79 0 0 0 12.04 0C5.52 0 .2 5.31.2 11.84c0 2.08.54 4.11 1.57 5.9L0 24l6.45-1.69a11.8 11.8 0 0 0 5.59 1.43h.01c6.52 0 11.84-5.31 11.84-11.84 0-3.16-1.23-6.13-3.37-8.42zm-8.48 18.2a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.23-.38a9.8 9.8 0 1 1 8.39 4.69zm5.37-7.34c-.29-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.2.29-.77.95-.95 1.14-.17.2-.35.22-.64.08-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.46-1.73-1.63-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.29-1.04 1.01-1.04 2.47s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.09 4.49.71.31 1.26.49 1.69.63.71.23 1.35.2 1.86.12.57-.08 1.73-.71 1.97-1.39.24-.68.24-1.27.17-1.39-.08-.12-.27-.2-.56-.34z" />
+                </svg> WhatsApp
+              </a>
             </p>
           </div>
         </div>

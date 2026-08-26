@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 
 // Components
 import PageProgress from 'components/PageProgress';
@@ -9,6 +10,19 @@ import WhyChoose from 'components/WhyChoose';
 import Portfolio from 'components/Portfolio';
 import Testimonials from 'components/Testimonials';
 import FAQ from 'components/FAQ';
+
+// Dynamic import for 3D Showcase to avoid SSR issues
+const ThreeDShowcase = dynamic(() => import('../src/components/ThreeDShowcase'), {
+  ssr: false,
+  loading: () => (
+    <div className="py-5 text-center text-white" style={{ backgroundColor: '#111319' }}>
+      <div className="spinner-border text-warning" role="status">
+        <span className="visually-hidden">Loading 3D Visualizer...</span>
+      </div>
+      <p className="mt-2 oswald text-uppercase">Loading 3D Design Studio...</p>
+    </div>
+  )
+});
 
 // Data
 import { servicesList, pricingPackages, tamilHighlights } from 'data.js';
@@ -135,6 +149,9 @@ Message: ${formData.message.trim()}`;
           </div>
         </section>
 
+        {/* 3D Design Customizer Section */}
+        <ThreeDShowcase />
+
         {/* Welcome & Services Section */}
         <section id="services" className="wrapper py-14 py-md-16">
           <div className="container">
@@ -233,7 +250,9 @@ Message: ${formData.message.trim()}`;
                     className="rounded-circle d-flex align-items-center justify-content-center"
                     style={{ width: '40px', height: '40px', backgroundColor: '#fff8eb', color: '#eba10e', flexShrink: 0 }}
                   >
-                    <i className="uil uil-quote-right fs-20" />
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#eba10e" viewBox="0 0 24 24">
+                      <path d="M12 2a7 7 0 100 14 7 7 0 000-14zm0 16l-4 4v-5.5A8.9 8.9 0 0012 17a8.9 8.9 0 004-.5V22l-4-4z" />
+                    </svg>
                   </div>
                   <div>
                     <p className="roboto fw-bold text-dark m-0 fs-16">

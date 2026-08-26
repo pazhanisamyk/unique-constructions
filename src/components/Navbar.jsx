@@ -4,6 +4,7 @@ import useSticky from 'hooks/useSticky';
 import Image from 'next/image.js';
 import NextLink from 'components/NextLink';
 import SocialLinks from 'components/SocialLinks';
+import ThemeToggle from 'components/ThemeToggle';
 
 /**
  * Navbar component with sticky behavior, offcanvas menu, and responsive layout.
@@ -64,14 +65,14 @@ const Navbar = ({
   // Logo Component for Brand
   const Logo = () => (
     <div className="d-flex align-items-center" style={{ gap: '8px', textDecoration: 'none' }}>
-      <div style={{ position: 'relative', width: '32px', height: '32px', minWidth: '32px' }}>
+      <div style={{ position: 'relative', width: '26px', height: '26px', minWidth: '26px' }}>
         <svg viewBox="0 0 24 24" fill="none" stroke="#eba10e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}>
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
           <polyline points="9 22 9 12 15 12 15 22" />
         </svg>
       </div>
       <div className="d-flex flex-column text-start">
-        <span className="fw-bolder oswald text-uppercase brand-title" style={{ color: '#1e293b', lineHeight: 1.1 }}>
+        <span className="fw-bolder oswald text-uppercase brand-title text-dark-override" style={{ lineHeight: 1.1 }}>
           Unique <span style={{ color: '#eba10e' }}>Constructions</span>
         </span>
         <span className="roboto text-muted text-uppercase fw-semibold d-none d-sm-block" style={{ fontSize: '0.55rem', letterSpacing: '0.2px' }}>
@@ -161,12 +162,13 @@ const Navbar = ({
         </div>
       </div>
 
-      {/* Hamburger menu button for toggling offcanvas on small screens */}
-      <div className={navOtherClass}>
+      {/* Theme Toggle and Hamburger menu button */}
+      <div className="navbar-other d-flex align-items-center gap-2 ms-lg-4">
+        <ThemeToggle />
         <button
           data-bs-toggle="offcanvas"
           data-bs-target="#offcanvas-nav"
-          className="hamburger offcanvas-nav-btn"
+          className="hamburger offcanvas-nav-btn d-lg-none"
           aria-label="Toggle navigation"
         >
           <span />
